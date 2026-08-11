@@ -33,7 +33,7 @@ body {
   transform: translate(-50%, -50%);
   width: 80vw;
   height: 80vw;
-  background: radial-gradient(circle, rgba(112,0,255,0.15) 0%, rgba(0,229,255,0.05) 40%, rgba(5,8,20,0) 70%);
+  background: radial-gradient(circle, rgba(112, 0, 255, 0.15) 0%, rgba(0, 229, 255, 0.05) 40%, rgba(5, 8, 20, 0) 70%);
   z-index: 0;
   pointer-events: none;
 }
@@ -58,8 +58,15 @@ body {
 }
 
 @keyframes twinkle {
-  0% { opacity: 0.1; transform: scale(0.8); }
-  100% { opacity: 0.8; transform: scale(1.2); }
+  0% {
+    opacity: 0.1;
+    transform: scale(0.8);
+  }
+
+  100% {
+    opacity: 0.8;
+    transform: scale(1.2);
+  }
 }
 
 /* Layout */
@@ -83,10 +90,21 @@ body {
   animation: fadeUpAnim 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.delay-1 { animation-delay: 0.2s; }
-.delay-2 { animation-delay: 0.4s; }
-.delay-3 { animation-delay: 0.6s; }
-.delay-4 { animation-delay: 0.8s; }
+.delay-1 {
+  animation-delay: 0.2s;
+}
+
+.delay-2 {
+  animation-delay: 0.4s;
+}
+
+.delay-3 {
+  animation-delay: 0.6s;
+}
+
+.delay-4 {
+  animation-delay: 0.8s;
+}
 
 @keyframes fadeUpAnim {
   to {
@@ -104,8 +122,15 @@ body {
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-15px) rotate(5deg); }
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
 }
 
 /* Elements */
@@ -113,7 +138,7 @@ body {
   max-width: 280px;
   height: auto;
   margin-bottom: 1.5rem;
-  filter: drop-shadow(0 0 20px rgba(255,255,255,0.1));
+  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.1));
 }
 
 .tagline {
@@ -165,7 +190,10 @@ p.intro {
 .cta-button::before {
   content: '';
   position: absolute;
-  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
   background: inherit;
   filter: blur(15px);
   opacity: 0.7;
@@ -185,9 +213,20 @@ p.intro {
 }
 
 @keyframes pulse {
-  0% { opacity: 0.6; filter: blur(15px); }
-  50% { opacity: 1; filter: blur(25px); }
-  100% { opacity: 0.6; filter: blur(15px); }
+  0% {
+    opacity: 0.6;
+    filter: blur(15px);
+  }
+
+  50% {
+    opacity: 1;
+    filter: blur(25px);
+  }
+
+  100% {
+    opacity: 0.6;
+    filter: blur(15px);
+  }
 }
 
 /* Footer */
@@ -195,8 +234,8 @@ footer {
   z-index: 1;
   padding: 2rem;
   text-align: center;
-  border-top: 1px solid rgba(255,255,255,0.05);
-  background: rgba(0,0,0,0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(0, 0, 0, 0.3);
 }
 
 footer p {
@@ -217,6 +256,11 @@ footer p {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.5s ease;
+  overflow: hidden;
+}
+
+.launch-overlay.blasting {
+  background: rgba(5, 8, 20, 1);
 }
 
 .launch-overlay.active {
@@ -247,15 +291,170 @@ footer p {
   100% { opacity: 0; transform: scale(1.5); }
 }
 
-/* Blast-off Animation */
-.anim-blast {
-  animation: blastOff 1.5s cubic-bezier(0.7, 0, 0.3, 1) forwards;
-  font-size: clamp(4rem, 10vw, 10rem);
+/* Big Realistic Rocket Animation */
+.rocket-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  z-index: 5;
+  height: 100vh;
+  width: 100vw;
+  position: absolute;
+  bottom: 0;
 }
 
-@keyframes blastOff {
-  0% { opacity: 0; transform: translateY(50px) scale(0.8); }
-  20% { opacity: 1; transform: translateY(0) scale(1); }
-  60% { opacity: 1; transform: translateY(0) scale(1.05); }
-  100% { opacity: 0; transform: translateY(-200vh) scale(1); }
+.anim-blast {
+  animation: blastOffRocket 3s cubic-bezier(0.5, 0, 0.2, 1) forwards;
+}
+
+@keyframes blastOffRocket {
+  0% { opacity: 0; transform: translateY(50vh); }
+  10% { opacity: 1; transform: translateY(20vh); }
+  30% { opacity: 1; transform: translateY(25vh); }
+  100% { opacity: 0; transform: translateY(-150vh); }
+}
+
+.rocket-svg {
+  height: 45vh;
+  width: auto;
+  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+  position: relative;
+  z-index: 10;
+}
+
+/* SVG flame plume — turbulence filter handles the organic look */
+.svg-flames {
+  transform-origin: 100px 420px;
+  animation: plumeFlicker 0.12s ease-in-out infinite alternate;
+}
+
+@keyframes plumeFlicker {
+  0% { transform: scaleY(0.92) scaleX(0.97); }
+  100% { transform: scaleY(1.08) scaleX(1.03); }
+}
+
+/* CSS exhaust below the rocket — 3 realistic layers */
+.massive-flames {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: -4vh;
+}
+
+.flame-layer {
+  position: absolute;
+  top: 0;
+  border-radius: 50% 50% 50% 50% / 20% 20% 80% 80%;
+}
+
+/* Layer 1 — white-hot inner core */
+.flame-layer-1 {
+  width: 12vw;
+  height: 70vh;
+  background: radial-gradient(ellipse at 50% 10%, #ffffff 0%, #ffffcc 25%, #ffcc00 50%, transparent 75%);
+  filter: blur(8px);
+  animation: flameCore 0.06s infinite alternate;
+  z-index: 3;
+}
+
+/* Layer 2 — orange mid plume */
+.flame-layer-2 {
+  width: 30vw;
+  height: 80vh;
+  background: radial-gradient(ellipse at 50% 10%, #ffee58 0%, #ff9800 30%, #ff5722 55%, transparent 80%);
+  filter: blur(25px);
+  animation: flameMid 0.09s infinite alternate;
+  z-index: 2;
+}
+
+/* Layer 3 — dark red / maroon outer plume */
+.flame-layer-3 {
+  width: 60vw;
+  height: 90vh;
+  background: radial-gradient(ellipse at 50% 10%, #ff5722 0%, #d32f2f 25%, #4a0000 50%, transparent 75%);
+  filter: blur(45px);
+  animation: flameOuter 0.12s infinite alternate;
+  z-index: 1;
+  opacity: 0.7;
+}
+
+@keyframes flameCore {
+  0% { transform: scaleX(0.9) scaleY(0.95); opacity: 1; }
+  100% { transform: scaleX(1.15) scaleY(1.1); opacity: 0.95; }
+}
+
+@keyframes flameMid {
+  0% { transform: scaleX(0.95) scaleY(0.92); opacity: 0.9; }
+  100% { transform: scaleX(1.08) scaleY(1.1); opacity: 1; }
+}
+
+@keyframes flameOuter {
+  0% { transform: scaleX(1) scaleY(0.95); opacity: 0.6; }
+  100% { transform: scaleX(1.1) scaleY(1.08); opacity: 0.75; }
+}
+
+/* Smoke billows */
+.smoke {
+  position: absolute;
+  top: 10vh;
+  width: 150vw;
+  height: 100vh;
+  background: radial-gradient(circle at center, rgba(100, 100, 100, 0.9) 0%, transparent 60%);
+  filter: blur(50px);
+  z-index: 0;
+}
+
+.smoke-left {
+  left: -50vw;
+  animation: smokeBillowLeft 2s ease-out forwards;
+}
+
+.smoke-right {
+  right: -50vw;
+  animation: smokeBillowRight 2s ease-out forwards;
+}
+
+@keyframes smokeBillowLeft {
+  0% { transform: translate(20vw, -20vh) scale(0.5); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(-30vw, 50vh) scale(2); opacity: 0; }
+}
+
+@keyframes smokeBillowRight {
+  0% { transform: translate(-20vw, -20vh) scale(0.5); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(30vw, 50vh) scale(2); opacity: 0; }
+}
+
+/* Parallax Stars */
+.parallax-stars {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: transparent url('data:image/svg+xml;utf8,<svg width="300" height="300" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="50" r="1.5" fill="%23ffffff"/><circle cx="150" cy="120" r="1" fill="%23ffffff"/><circle cx="240" cy="220" r="2" fill="%23ffffff"/><circle cx="90" cy="270" r="1.5" fill="%23ffffff"/></svg>') repeat;
+  z-index: 1;
+  opacity: 0;
+}
+
+.parallax-stars.layer2 {
+  background: transparent url('data:image/svg+xml;utf8,<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><circle cx="40" cy="80" r="1" fill="%23a0a5b5"/><circle cx="160" cy="30" r="1.5" fill="%23a0a5b5"/><circle cx="80" cy="180" r="1" fill="%23a0a5b5"/></svg>') repeat;
+  opacity: 0;
+}
+
+.blasting .parallax-stars {
+  opacity: 0.6;
+  animation: starsParallax 0.3s linear infinite;
+}
+
+.blasting .parallax-stars.layer2 {
+  opacity: 0.4;
+  animation: starsParallax 0.5s linear infinite;
+}
+
+@keyframes starsParallax {
+  from { background-position: 0 0; }
+  to { background-position: 0 300px; }
 }
